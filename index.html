@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FactCheck AI - GenLayer dApp</title>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; padding: 40px; }
+        .container { max-width: 700px; margin: auto; background: #1e293b; padding: 30px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+        h1 { color: #38bdf8; margin-top: 0; }
+        textarea { width: 100%; height: 100px; background: #0f172a; color: #fff; border: 1px solid #334155; border-radius: 8px; padding: 12px; font-size: 16px; margin-bottom: 15px; }
+        button { background: #38bdf8; color: #0f172a; border: none; padding: 12px 24px; font-weight: bold; border-radius: 8px; cursor: pointer; font-size: 16px; }
+        button:hover { background: #0ea5e9; }
+        #result { margin-top: 20px; background: #0f172a; padding: 15px; border-radius: 8px; border: 1px solid #334155; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>FactCheck AI ⚡</h1>
+        <p>Verify news claims trustlessly using GenLayer AI validators and web search.</p>
+        <textarea id="claimInput" placeholder="Enter news claim to verify..."></textarea>
+        <br>
+        <button onclick="verifyClaim()">Verify Claim</button>
+        <div id="result">Results will appear here...</div>
+    </div>
+    <script type="module" src="./src/app.js"></script>
+</body>
+</html>

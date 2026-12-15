@@ -1,0 +1,9 @@
+{
+  "name": "fact-check-ai-app",
+  "version": "1.0.0",
+  "description": "GenLayer FactCheck AI dApp",
+  "main": "src/index.js",
+  "dependencies": {
+    "genlayer-js": "^0.1.0"
+  }
+}

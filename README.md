@@ -10,3 +10,5 @@ Built with GenLayer Intelligent Contracts, Python GenVM, and `genlayer-js`.
 1. Install dependencies: `npm install`
 2. Deploy contract using GenLayer CLI / StudioNet.
 3. Update contract address in `src/app.js`.
+## Deployed Contract Address
+- **StudioNet Contract:** `0x0fd71E19cEC0161c66f89cB23746780f5E80DFA5`

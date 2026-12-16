@@ -12,7 +12,7 @@ window.verifyClaim = async function() {
         const client = createClient({ chain: chains.studionet });
         // Example call syntax using genlayer-js
         const tx = await client.writeContract({
-            address: "YOUR_CONTRACT_ADDRESS",
+            address: "0x0fd71E19cEC0161c66f89cB23746780f5E80DFA5",
             functionName: "verify_claim",
             args: [claim]
         });

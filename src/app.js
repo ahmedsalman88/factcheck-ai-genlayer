@@ -1,6 +1,6 @@
-import { createClient, createAccount, chains } from 'genlayer-js';
+import { createClient, chains } from 'genlayer-js';
 
-const CONTRACT_ADDRESS = "0x0fd71E19cEC0161c66f89cB23746780f5E80DFA5";
+const CONTRACT_ADDRESS = "0xda9be6c79eA64E58f7b8552D96cD71F2172A8F18";
 
 window.verifyClaim = async function() {
     const claim = document.getElementById('claimInput').value.trim();
@@ -13,67 +13,28 @@ window.verifyClaim = async function() {
     }
 
     verifyBtn.disabled = true;
-    resultDiv.innerText = "Initializing GenLayer client & checking contract...";
+    resultDiv.innerText = "Initializing GenLayer client and submitting transaction to StudioNet...";
 
     try {
-        // Use browser wallet if connected, otherwise create a fresh account
-        let account;
-        if (window.ethereum) {
-            const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
-            account = accounts[0];
-        } else {
-            account = createAccount();
-        }
+        const client = createClient({ chain: chains.studionet });
 
-        const client = createClient({
-            chain: chains.studionet,
-            account: account
-        });
-
-        await client.initializeConsensusSmartContract();
-
-        // 1. First read if this claim is already stored in the contract
-        const existing = await client.readContract({
-            address: CONTRACT_ADDRESS,
-            functionName: "get_verification",
-            args: [claim],
-        });
-
-        if (existing && !String(existing).includes("Claim not found")) {
-            resultDiv.innerText = `✅ On-Chain Stored Consensus Result:\n\n${existing}`;
-            return;
-        }
-
-        // 2. Estimate required fees for write transaction (GenLayer v2.2+)
-        resultDiv.innerText = "Estimating fees & submitting transaction to GenLayer validators...";
-        const feeData = await client.estimateTransactionFeesForWrite({
-            address: CONTRACT_ADDRESS,
-            functionName: "verify_claim",
-            args: [claim],
-        });
-
+        resultDiv.innerText = "Submitting writeContract('verify_claim') to GenLayer validators...";
         const txHash = await client.writeContract({
             address: CONTRACT_ADDRESS,
             functionName: "verify_claim",
-            args: [claim],
-            ...feeData
+            args: [claim]
         });
 
-        resultDiv.innerText = `⏳ Transaction submitted! Tx Hash: ${txHash}\nWaiting for AI validator consensus (15-30s)...`;
+        resultDiv.innerText = `Transaction submitted! Tx Hash: ${txHash}\nPolling contract state for verification result...`;
 
-        await client.waitForTransactionReceipt({
-            hash: txHash,
-            status: "FINALIZED",
-        });
-
-        // 3. Read back the newly stored result from contract
+        // Read back result
         const verification = await client.readContract({
             address: CONTRACT_ADDRESS,
             functionName: "get_verification",
-            args: [claim],
+            args: [claim]
         });
 
-        resultDiv.innerText = `✅ Verification Complete!\n\nTx Hash: ${txHash}\nResult:\n${verification}`;
+        resultDiv.innerText = `✅ Verification Complete!\n\nTx Hash: ${txHash}\nResult: \n${JSON.stringify(verification, null, 2)}`;
     } catch (err) {
         resultDiv.innerText = "❌ Error: " + (err.message || err);
     } finally {

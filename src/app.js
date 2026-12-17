@@ -2,7 +2,6 @@ import { createClient, createAccount, generatePrivateKey, chains } from 'genlaye
 
 const CONTRACT_ADDRESS = "0xda9be6c79eA64E58f7b8552D96cD71F2172A8F18";
 
-// إنشاء حساب تلقائي للمتصفح لتوقيع معاملات الشبكة التجريبية
 const privateKey = generatePrivateKey();
 const account = createAccount(privateKey);
 
@@ -25,7 +24,6 @@ window.verifyClaim = async function() {
             account: account
         });
 
-        // حساب رسوم المعاملة المطلوبة في التحديث الجديد للشبكة
         const fees = await client.estimateTransactionFeesForWrite({
             address: CONTRACT_ADDRESS,
             functionName: "verify_claim",
@@ -42,13 +40,11 @@ window.verifyClaim = async function() {
 
         resultDiv.innerText = `Transaction submitted! Tx Hash: ${txHash}\nWaiting for validators consensus...`;
 
-        // الانتظار حتى تأكيد المعاملة من المدققين
         await client.waitForTransactionReceipt({
             hash: txHash,
             status: "ACCEPTED"
         });
 
-        // قراءة النتيجة بنفس حالة الأحرف بالضبط
         const verification = await client.readContract({
             address: CONTRACT_ADDRESS,
             functionName: "get_verification",

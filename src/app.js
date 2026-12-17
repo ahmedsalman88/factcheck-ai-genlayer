@@ -24,7 +24,7 @@ window.verifyClaim = async function() {
             account: account
         });
 
-        const fees = await client.estimateTransactionFeesForWrite({
+        const estimate = await client.estimateTransactionFeesForWrite({
             address: CONTRACT_ADDRESS,
             functionName: "verify_claim",
             args: [claim]
@@ -35,7 +35,10 @@ window.verifyClaim = async function() {
             address: CONTRACT_ADDRESS,
             functionName: "verify_claim",
             args: [claim],
-            ...fees
+            fees: {
+                distribution: estimate.distribution,
+                feeValue: estimate.feeValue
+            }
         });
 
         resultDiv.innerText = `Transaction submitted! Tx Hash: ${txHash}\nWaiting for validators consensus...`;
